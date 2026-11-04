@@ -91,12 +91,13 @@ First launch installs plugins (`lazy.nvim`) and tools (`mason`: `basedpyright`,
 | `git.sh`          | `gitid` — switch between git identities per repo            |
 | `git2ai.py`       | Export a git repo as structured XML context for AI          |
 | `clean-modules.sh`| Safely find and remove `node_modules` directories           |
+| `mason-doctor.py` | Check/repair mason stores: broken tools, dead links, reinstalls |
 
 ## Shell
 
 `.zshrc` is the daily shell: `zinit` plugins, `mise` activation, `EDITOR`/`VISUAL` set
 to `nvim`, `eza`/`bat`/`btop`/`lazygit` aliases, `vig` alias, `starship`/`zoxide`/`atuin`
-integrations, and `setup-scripts` aliases (`concat`, `git2ai`, `rm-modules`, `git.sh`
+integrations, and `setup-scripts` aliases (`concat`, `git2ai`, `rm-modules`, `mason-doctor`, `git.sh`
 sourcing). `MISE_GITHUB_TOKEN` is redacted here — export it in the local shell only.
 `.bashrc` is the stock Ubuntu skeleton. `.tmux.conf` uses a portable login shell
 (`$SHELL` with `sh` fallback) and pairs `vim-tmux-navigator` with both nvim configs.

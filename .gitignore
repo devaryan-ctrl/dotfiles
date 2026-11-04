@@ -12,6 +12,8 @@ Thumbs.db
 .cache/
 tmp/
 dist/
+__pycache__/
+*.pyc
 
 # node (if ever used)
 node_modules/

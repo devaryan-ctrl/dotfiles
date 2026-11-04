@@ -117,6 +117,6 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
 [ -x "$HOME/setup-scripts/concat.sh" ]        && alias concat="$HOME/setup-scripts/concat.sh"
 [ -x "$HOME/setup-scripts/git2ai.py" ]        && alias git2ai="$HOME/setup-scripts/git2ai.py"
 [ -x "$HOME/setup-scripts/clean-modules.sh" ] && alias rm-modules="$HOME/setup-scripts/clean-modules.sh"
+[ -x "$HOME/setup-scripts/mason-doctor.py" ] && alias mason-doctor="$HOME/setup-scripts/mason-doctor.py"
 [ -f "$HOME/setup-scripts/git.sh" ]                     && source "$HOME/setup-scripts/git.sh"
-
 
