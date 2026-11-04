@@ -21,7 +21,7 @@ Personal dev environment configuration. Managed with git; deployed via plain cop
 
 * `git`
 * `rsync` (used by the copy-based sync below)
-* `mise` providing `neovim` 0.12.x and `python` 3.13 (LSP `basedpyright`/`ruff` and `debugpy` install through `mason` in `nvim-general`)
+* `mise` providing `neovim` 0.12.x and `python` 3.15 (LSP `basedpyright`/`ruff` and `debugpy` install through `mason` in `nvim-general`)
 
 ## Setup
 
@@ -59,9 +59,9 @@ Do not use `cp -r ~/.config/nvim nvim` here. `nvim/` already exists, so
 
 Full-stack web config. Minimalist `lazy.nvim` setup: `init.lua` loads
 `config/{options,lazy,keymaps,autocmds}`, one concern per file under `lua/plugins/`.
-`lazy-lock.json` pins plugin versions. Treesitter highlight/indent/folds run
-natively through nvim 0.12 (`nvim-treesitter` main branch is parser manager only);
-Lua styling is hand-maintained — no stylua.
+`lazy-lock.json` pins plugin versions. Treesitter highlight/folds run natively
+through nvim 0.12; indentation uses `nvim-treesitter`'s experimental `indentexpr`
+(its main branch is the parser manager). Lua styling is hand-maintained — no stylua.
 
 ```
 nvim

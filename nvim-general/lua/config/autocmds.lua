@@ -20,7 +20,7 @@ autocmd("VimResized", {
 local close_grp = augroup("CloseWithQ", { clear = true })
 autocmd("FileType", {
   group = close_grp,
-  pattern = { "help", "man", "qf", "lspinfo", "checkhealth" },
+  pattern = { "help", "man", "qf", "checkhealth" },
   callback = function(ev)
     vim.keymap.set("n", "q", "<cmd>close<CR>", { buf = ev.buf, silent = true })
   end,

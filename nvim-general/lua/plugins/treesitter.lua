@@ -1,4 +1,4 @@
--- nvim-treesitter main branch = parser manager only (highlight/indent/fold/selection are native nvim 0.12)
+-- nvim-treesitter main branch = parsers + experimental indent (highlight/fold/selection are native nvim 0.12)
 -- incremental selection: an/in/]n/[n/]N/[N by default (:h treesitter-defaults; no scope-based object)
 return {
   {

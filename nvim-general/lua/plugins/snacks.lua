@@ -15,12 +15,12 @@ return {
       explorer = { enabled = false }, -- oil owns files
     },
     keys = {
-      -- hidden+ignored so .env shows; java build junk stays excluded
-      { "<leader><space>", function() Snacks.picker.smart({ hidden = true, ignored = true, exclude = { "target", "build", "out", ".gradle", "*.class", "*.log" } }) end, desc = "Smart find files" },
+      -- hidden+ignored so .env shows; build junk stays excluded
+      { "<leader><space>", function() Snacks.picker.smart({ hidden = true, ignored = true, exclude = { "build", "out", "dist", "*.egg-info", "__pycache__", ".venv", ".pytest_cache", ".ruff_cache", ".mypy_cache", "*.log" } }) end, desc = "Smart find files" },
       { "<leader>,", function() Snacks.picker.buffers() end, desc = "Buffers" },
       { "<leader>/", function() Snacks.picker.grep() end, desc = "Grep" },
       { "<leader>:", function() Snacks.picker.command_history() end, desc = "Command history" },
-      { "<leader>ff", function() Snacks.picker.files({ hidden = true, ignored = true, exclude = { "target", "build", "out", ".gradle", "*.class", "*.log" } }) end, desc = "Find files" },
+      { "<leader>ff", function() Snacks.picker.files({ hidden = true, ignored = true, exclude = { "build", "out", "dist", "*.egg-info", "__pycache__", ".venv", ".pytest_cache", ".ruff_cache", ".mypy_cache", "*.log" } }) end, desc = "Find files" },
       { "<leader>fg", function() Snacks.picker.git_files() end, desc = "Find git files" },
       { "<leader>fr", function() Snacks.picker.recent() end, desc = "Recent" },
       { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file" },

@@ -17,7 +17,16 @@ return {
       view_options = {
         show_hidden = true,
         is_always_hidden = function(name)
-          return name == ".git" or name == "target" or name == "build" or name == "out" or name == ".gradle"
+          return name == ".git"
+            or name == "build"
+            or name == "out"
+            or name == "dist"
+            or name == "__pycache__"
+            or name == ".venv"
+            or name == ".mypy_cache"
+            or name == ".pytest_cache"
+            or name == ".ruff_cache"
+            or name:match("%.egg%-info$") ~= nil
         end,
       },
     },

@@ -1,4 +1,4 @@
--- nvim-treesitter main branch = parser manager only (highlight/indent/fold are native nvim 0.12)
+-- nvim-treesitter main branch = parsers + experimental indent (highlight/fold are native nvim 0.12)
 return {
   {
     "nvim-treesitter/nvim-treesitter",
