@@ -17,6 +17,14 @@ autocmd("VimResized", {
   end,
 })
 
+local fo_grp = augroup("FormatOptions", { clear = true })
+autocmd("FileType", {
+  group = fo_grp,
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "t", "c", "o" })
+  end,
+})
+
 local close_grp = augroup("CloseWithQ", { clear = true })
 autocmd("FileType", {
   group = close_grp,

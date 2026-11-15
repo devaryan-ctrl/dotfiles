@@ -25,7 +25,7 @@ return {
       require("nvim-treesitter").install(languages)
 
       vim.api.nvim_create_autocmd("FileType", {
-        group = vim.api.nvim_create_augroup("treesitter.setup", {}),
+        group = vim.api.nvim_create_augroup("treesitter.setup", { clear = true }),
         callback = function(args)
           local filetype = args.match
           local language = vim.treesitter.language.get_lang(filetype) or filetype

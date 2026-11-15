@@ -37,7 +37,13 @@ return {
       { "<leader>gd", function() Snacks.picker.git_diff() end, desc = "Git diff hunks" },
       { "<leader>gB", function() Snacks.gitbrowse() end, desc = "Git browse", mode = { "n", "v" } },
       { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
-      { "<C-_>", function() Snacks.terminal() end, desc = "Toggle terminal" },
+      { "<C-_>", function()
+          if vim.bo.buftype == "" and vim.fn.bufname("") ~= "" then
+            return Snacks.terminal(nil, { cwd = vim.fn.expand("%:p:h") })
+          end
+          local t = Snacks.terminal.list()
+          return #t > 0 and t[#t]:toggle() or Snacks.terminal()
+        end, desc = "Toggle terminal" },
       { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete buffer" },
       { "<leader>Z", function() Snacks.zen.zoom() end, desc = "Toggle zen zoom" },
       { "<leader>cR", function() Snacks.rename.rename_file() end, desc = "Rename file" },
