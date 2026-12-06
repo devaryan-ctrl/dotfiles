@@ -1,9 +1,9 @@
 # Git identity switcher
 gitid() {
   case "$1" in
-  gippo)
-    git config user.name "gippo"
-    git config user.email "gippo2026@outlook.com"
+  dev)
+    git config user.name "dev"
+    git config user.email "dev.aryan333@outlook.com"
     ;;
   aryan)
     git config user.name "Aryan Shinde"
@@ -15,12 +15,12 @@ gitid() {
     return
     ;;
   list)
-    echo "gippo  — gippo <gippo2026@outlook.com>"
+    echo "dev    — dev <dev.aryan333@outlook.com>"
     echo "aryan  — Aryan Shinde <aryanpshinde2006@gmail.com>"
     return
     ;;
   help | -h | --help | "")
-    echo "Usage: gitid {gippo|aryan|show|list}"
+    echo "Usage: gitid {dev|aryan|show|list}"
     return
     ;;
   *)
