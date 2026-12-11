@@ -10,7 +10,7 @@ Personal dev environment configuration. Managed with git; deployed via plain cop
 ├── nvim-general/   # Isolated Python/general Neovim config (NVIM_APPNAME=nvim-general)
 ├── atuin/           # Atuin history config (non-default values only, documented inline)
 ├── starship.toml    # Starship prompt (nord palette, $fill two-line layout)
-├── setup-scripts/   # Shell utilities (concat, git identity, repo-to-AI, node_modules cleaner)
+├── setup-scripts/   # Shell utilities (concat, git identity, repo-to-AI, node_modules cleaner, mason doctor)
 ├── .bashrc          # Stock Ubuntu skeleton (bash not the daily shell)
 ├── .zshrc           # Daily shell: zinit, mise, starship/zoxide/atuin, aliases
 ├── .tmux.conf       # Tmux configuration
@@ -21,7 +21,7 @@ Personal dev environment configuration. Managed with git; deployed via plain cop
 
 * `git`
 * `rsync` (used by the copy-based sync below)
-* `mise` providing `neovim` 0.12.x and `python` 3.15 (LSP `basedpyright`/`ruff` and `debugpy` install through `mason` in `nvim-general`)
+* `mise` providing `neovim` 0.13.x and `python` 3.15 (LSP `basedpyright`/`ruff` and `debugpy` install through `mason` in `nvim-general`)
 
 ## Setup
 
@@ -58,9 +58,9 @@ Do not use `cp -r ~/.config/nvim nvim` here. `nvim/` already exists, so
 ## nvim (daily driver)
 
 Full-stack web config. Minimalist `lazy.nvim` setup: `init.lua` loads
-`config/{options,lazy,keymaps,autocmds}`, one concern per file under `lua/plugins/`.
+`config/{options,diagnostics,lazy,keymaps,autocmds}`, one concern per file under `lua/plugins/`.
 `lazy-lock.json` pins plugin versions. Treesitter highlight/folds run natively
-through nvim 0.12; indentation uses `nvim-treesitter`'s experimental `indentexpr`
+through nvim 0.13 (native since 0.12); indentation uses `nvim-treesitter`'s experimental `indentexpr`
 (its main branch is the parser manager). Lua styling is hand-maintained — no stylua.
 
 ```
@@ -80,8 +80,8 @@ alias vig='NVIM_APPNAME=nvim-general nvim'
 ```
 
 First launch installs plugins (`lazy.nvim`) and tools (`mason`: `basedpyright`,
-`ruff`, `debugpy`, `tree-sitter-cli`; node selection uses nvim 0.12's native
-`an`/`in`/`]N`/`[N`, no treesitter-modules).
+`ruff`, `debugpy`, `tree-sitter-cli`; node selection uses the native
+(since 0.12) `an`/`in`/`]N`/`[N`, no treesitter-modules).
 
 ## setup-scripts
 

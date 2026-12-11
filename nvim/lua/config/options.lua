@@ -54,6 +54,12 @@ o.title = true
 o.shortmess:append("IcC")
 o.formatoptions:remove({ "t", "c", "o" })
 
+-- unused providers off (faster startup; re-enable if a plugin needs one)
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 -- folds: window-local method/expr owned by the treesitter FileType autocmd
 -- keep only global defaults here so oil/help/qf without parser don't get a broken expr
 o.foldlevel = 99

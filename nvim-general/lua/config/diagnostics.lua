@@ -11,7 +11,11 @@ vim.diagnostic.config({
 
 vim.keymap.set("n", "gK", function()
   local cur = vim.diagnostic.config().virtual_lines
-  vim.diagnostic.config({ virtual_lines = cur and false or { current_line = true } })
+  if cur then
+    vim.diagnostic.config({ virtual_lines = false })
+  else
+    vim.diagnostic.config({ virtual_lines = { current_line = true } })
+  end
 end, { desc = "Toggle diagnostics message" })
 
 vim.keymap.set("n", "<leader>cy", function()
