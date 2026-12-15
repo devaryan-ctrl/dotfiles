@@ -29,7 +29,6 @@ map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down", silent = true 
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up", silent = true })
 
 map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
-map("n", "<leader>e", "<cmd>Oil --float<CR>", { desc = "Oil floating explorer" })
 
 map("n", "g[[", "[[", { desc = "Prev section" })
 map("n", "g]]", "]]", { desc = "Next section" })
